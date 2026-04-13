@@ -2,45 +2,43 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>StoryFlow Prototype</title>
+    <title>Shifting Scripter // Industrial Prototype</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 </head>
 <body>
     <header>
-        <h1>StoryFlow <span class="badge">Prototype</span></h1>
+        <div class="logo-group">
+            <h1>SHIFTING SCRIPTER <span class="badge">v.0.4-BETA</span></h1>
+            <p class="instruction-text">Drag cards to reorder. Sketch to visualize beats.</p>
+        </div>
         <div class="project-nav">
             <select id="project-select" onchange="switchProject()">
-                <option value="p1">Project: Fantasy RPG</option>
-                <option value="p2">Project: Cyberpunk Mystery</option>
+                <option value="p1">PROJ: FANTASY_RPG</option>
+                <option value="p2">PROJ: CYBERPUNK_MYS</option>
             </select>
+            <button id="add-card" class="add-btn">+ NEW NODE</button>
         </div>
     </header>
 
     <main>
-        <div class="toolbar">
-            <div class="tabs">
-                <button class="tab-btn active" onclick="showView('grid')">Linear Grid</button>
-                <button class="tab-btn" onclick="showView('tree')">Branching Tree</button>
-            </div>
-            <button id="add-card" class="add-btn">+ Add Storyboard</button>
-        </div>
-
         <div id="grid-view" class="view">
-            <div id="sortable-grid" class="container"></div>
-        </div>
-
-        <div id="tree-view" class="view" style="display:none;">
-            <div id="tree-container" class="container"></div>
+            <div id="sortable-grid" class="container">
+                </div>
         </div>
     </main>
 
     <div id="modal" class="modal">
         <div class="modal-content">
+            <div class="modal-header">
+                <h3>DRAWING_BOARD</h3>
+                <span class="coord-display">500x280 PX</span>
+            </div>
             <canvas id="canvas" width="500" height="280"></canvas>
             <div class="modal-footer">
-                <button onclick="saveSketch()" class="save-btn">Save Sketch</button>
-                <button onclick="closeModal()" class="cancel-btn">Close</button>
+                <button onclick="saveSketch()" class="save-btn">COMMIT SKETCH</button>
+                <button onclick="closeModal()" class="cancel-btn">DISCARD</button>
             </div>
         </div>
     </div>
