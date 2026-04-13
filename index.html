@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StoryFlow Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>StoryFlow <span class="badge">Prototype</span></h1>
+        <div class="project-nav">
+            <select id="project-select" onchange="switchProject()">
+                <option value="p1">Project: Fantasy RPG</option>
+                <option value="p2">Project: Cyberpunk Mystery</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <div class="toolbar">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showView('grid')">Linear Grid</button>
+                <button class="tab-btn" onclick="showView('tree')">Branching Tree</button>
+            </div>
+            <button id="add-card" class="add-btn">+ Add Storyboard</button>
+        </div>
+
+        <div id="grid-view" class="view">
+            <div id="sortable-grid" class="container"></div>
+        </div>
+
+        <div id="tree-view" class="view" style="display:none;">
+            <div id="tree-container" class="container"></div>
+        </div>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <canvas id="canvas" width="500" height="280"></canvas>
+            <div class="modal-footer">
+                <button onclick="saveSketch()" class="save-btn">Save Sketch</button>
+                <button onclick="closeModal()" class="cancel-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
